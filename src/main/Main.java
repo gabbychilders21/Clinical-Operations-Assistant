@@ -1,12 +1,25 @@
 package main;
 
-
 import java.util.Scanner;
+
+import main.repository.PatientRepository;
+import main.repository.ClinicalTrialRepository;
+import main.service.MatchingService;
 
 public class Main {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+
+        PatientRepository patientRepository =
+                new PatientRepository();
+
+        ClinicalTrialRepository trialRepository =
+                new ClinicalTrialRepository();
+
+        MatchingService matchingService =
+                new MatchingService();
+
         boolean running = true;
 
         System.out.println("==================================");
@@ -21,20 +34,21 @@ public class Main {
 
             switch (choice) {
                 case "1":
-                    System.out.println("Patient functionality is coming soon.");
+                    patientRepository.loadPatients();
                     break;
                 case "2":
-                    System.out.println("Clinical trial functionality is coming soon.");
+                    trialRepository.loadTrials();
                     break;
                 case "3":
-                    System.out.println("Trial matching functionality is coming soon.");
+                    matchingService.matchPatient();
                     break;
                 case "4":
                     running = false;
-                    System.out.println("Exiting Clinical Operations Assistant.");
+                    System.out.println(
+                            "Exiting Clinical Operations Assistant.");
                     break;
                 default:
-                    System.out.println("Invalid selection. Please choose options 1 through 4.");
+                    System.out.println("Invalid selection.");
             }
 
             System.out.println();
@@ -46,7 +60,7 @@ public class Main {
     private static void displayMenu() {
         System.out.println("1. View Patients");
         System.out.println("2. View Clinical Trials");
-        System.out.println("3. Match Patient to Trials");
+        System.out.println("3. Match Patient to Trial");
         System.out.println("4. Exit");
     }
 }
