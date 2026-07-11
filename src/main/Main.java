@@ -1,0 +1,52 @@
+package main;
+
+
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        boolean running = true;
+
+        System.out.println("==================================");
+        System.out.println("   Clinical Operations Assistant");
+        System.out.println("==================================");
+
+        while (running) {
+            displayMenu();
+
+            System.out.print("Select an option: ");
+            String choice = scanner.nextLine();
+
+            switch (choice) {
+                case "1":
+                    System.out.println("Patient functionality is coming soon.");
+                    break;
+                case "2":
+                    System.out.println("Clinical trial functionality is coming soon.");
+                    break;
+                case "3":
+                    System.out.println("Trial matching functionality is coming soon.");
+                    break;
+                case "4":
+                    running = false;
+                    System.out.println("Exiting Clinical Operations Assistant.");
+                    break;
+                default:
+                    System.out.println("Invalid selection. Please choose options 1 through 4.");
+            }
+
+            System.out.println();
+        }
+
+        scanner.close();
+    }
+
+    private static void displayMenu() {
+        System.out.println("1. View Patients");
+        System.out.println("2. View Clinical Trials");
+        System.out.println("3. Match Patient to Trials");
+        System.out.println("4. Exit");
+    }
+}
