@@ -18,6 +18,7 @@
 example)
     -src/main/HelloWorld.java
 
+## Sprint 2
 Project Idea: Clinical Operation Assistant
 
 Project Overview:
@@ -31,3 +32,25 @@ The finished application will allow a user to:
     - Display reasons a patient does or does not meet selected criteria
     - Generate a clinical trial matching report
     - Interact with the applocation through a command line menu
+
+
+## Sprint 3
+
+### Design Patterns
+
+1. Builder Pattern
+   - ClinicalTrial
+   - ClinicalTrial.Builder
+
+2. Strategy Pattern
+   - MatchingStrategy
+   - BasicMatchingStrategy
+   - MatchingService
+
+### Final Submission Plan
+
+For the final submission, I plan to demonstrate a working Clinical Operations Assistant through the command line menu. The application will allow users to view patients and clinical trials and demonstrate patient-to-trial matching.
+
+### Implementation Problems
+
+I experienced some Java version configuration issues and had to configure JUnit 5 for testing. These issues were solved and didn't prevent the completion of the Sprint 3 requirements.
