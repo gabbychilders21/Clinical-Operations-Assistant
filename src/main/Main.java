@@ -4,7 +4,10 @@ import java.util.Scanner;
 
 import main.repository.PatientRepository;
 import main.repository.ClinicalTrialRepository;
+import main.service.BasicMatchingStrategy;
 import main.service.MatchingService;
+import main.model.Patient;
+import main.model.ClinicalTrial;
 
 public class Main {
 
@@ -18,9 +21,9 @@ public class Main {
                 new ClinicalTrialRepository();
 
         MatchingService matchingService =
-                new MatchingService();
-
-        boolean running = true;
+                new MatchingService(new BasicMatchingStrategy());
+       
+                boolean running = true;
 
         System.out.println("==================================");
         System.out.println("   Clinical Operations Assistant");
@@ -40,9 +43,31 @@ public class Main {
                     trialRepository.loadTrials();
                     break;
                 case "3":
-                    matchingService.matchPatient();
+                    Patient patient = new Patient("P001", 25);
+
+                    ClinicalTrial trial = new ClinicalTrial.Builder()
+                        .setTrialID("T001")
+                        .setCancerType("Breast Cancer")
+                        .setStage("Stage II")
+                        .setMinimumAge(18)
+                        .build();
+
+                    boolean isMatch =
+                        matchingService.matchPatient(patient, trial);
+
+                    if (isMatch) {
+                        System.out.println(
+                            "Patient " + patient.getPatientID()
+                            + " matches trial " + trial.getTrialID() + ".");
+                    } else {
+                        System.out.println(
+                            "Patient " + patient.getPatientID()
+                            + " does not match trial "
+                            + trial.getTrialID() + ".");
+                    }
                     break;
-                case "4":
+                
+                    case "4":
                     running = false;
                     System.out.println(
                             "Exiting Clinical Operations Assistant.");
