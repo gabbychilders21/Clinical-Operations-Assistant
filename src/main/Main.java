@@ -1,17 +1,24 @@
 package main;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 
-import main.repository.PatientRepository;
+import main.command.Command;
+import main.command.ExitCommand;
+import main.command.MatchPatientCommand;
+import main.command.ViewPatientsCommand;
+import main.command.ViewTrialsCommand;
+import main.factory.BreastCancerTrialFactory;
 import main.repository.ClinicalTrialRepository;
+import main.repository.PatientRepository;
 import main.service.BasicMatchingStrategy;
 import main.service.MatchingService;
-import main.model.Patient;
-import main.model.ClinicalTrial;
 
 public class Main {
 
     public static void main(String[] args) {
+
         Scanner scanner = new Scanner(System.in);
 
         PatientRepository patientRepository =
@@ -21,59 +28,56 @@ public class Main {
                 new ClinicalTrialRepository();
 
         MatchingService matchingService =
-                new MatchingService(new BasicMatchingStrategy());
-       
-                boolean running = true;
+                new MatchingService(
+                        new BasicMatchingStrategy());
 
-        System.out.println("==================================");
-        System.out.println("   Clinical Operations Assistant");
-        System.out.println("==================================");
+        Map<String, Command> commands = new HashMap<>();
+
+        commands.put(
+                "1",
+                new ViewPatientsCommand(patientRepository));
+
+        commands.put(
+                "2",
+                new ViewTrialsCommand(trialRepository));
+
+        commands.put(
+                "3",
+                new MatchPatientCommand(
+                        matchingService,
+                        new BreastCancerTrialFactory()));
+
+        commands.put(
+                "4",
+                new ExitCommand());
+
+        boolean running = true;
+
+        System.out.println(
+                "==================================");
+        System.out.println(
+                "   Clinical Operations Assistant");
+        System.out.println(
+                "==================================");
 
         while (running) {
+
             displayMenu();
 
             System.out.print("Select an option: ");
+
             String choice = scanner.nextLine();
 
-            switch (choice) {
-                case "1":
-                    patientRepository.loadPatients();
-                    break;
-                case "2":
-                    trialRepository.loadTrials();
-                    break;
-                case "3":
-                    Patient patient = new Patient("P001", 25);
+            Command command = commands.get(choice);
 
-                    ClinicalTrial trial = new ClinicalTrial.Builder()
-                        .setTrialID("T001")
-                        .setCancerType("Breast Cancer")
-                        .setStage("Stage II")
-                        .setMinimumAge(18)
-                        .build();
+            if (command != null) {
 
-                    boolean isMatch =
-                        matchingService.matchPatient(patient, trial);
+                running = command.execute();
 
-                    if (isMatch) {
-                        System.out.println(
-                            "Patient " + patient.getPatientID()
-                            + " matches trial " + trial.getTrialID() + ".");
-                    } else {
-                        System.out.println(
-                            "Patient " + patient.getPatientID()
-                            + " does not match trial "
-                            + trial.getTrialID() + ".");
-                    }
-                    break;
-                
-                    case "4":
-                    running = false;
-                    System.out.println(
-                            "Exiting Clinical Operations Assistant.");
-                    break;
-                default:
-                    System.out.println("Invalid selection.");
+            } else {
+
+                System.out.println(
+                        "Invalid selection.");
             }
 
             System.out.println();
@@ -83,6 +87,7 @@ public class Main {
     }
 
     private static void displayMenu() {
+
         System.out.println("1. View Patients");
         System.out.println("2. View Clinical Trials");
         System.out.println("3. Match Patient to Trial");

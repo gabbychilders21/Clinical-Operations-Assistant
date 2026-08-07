@@ -1,26 +1,25 @@
 package main.repository;
 
+import main.factory.BreastCancerTrialFactory;
+import main.factory.ClinicalTrialFactory;
+import main.factory.LungCancerTrialFactory;
 import main.model.ClinicalTrial;
 
 public class ClinicalTrialRepository {
 
     public void loadTrials() {
 
-        ClinicalTrial trial1 = new ClinicalTrial.Builder()
-                .setTrialID("T001")
-                .setCancerType("Breast Cancer")
-                .setStage("Stage II")
-                .setMinimumAge(18)
-                .build();
+        ClinicalTrialFactory breastCancerFactory =
+                new BreastCancerTrialFactory();
 
-        ClinicalTrial trial2 = new ClinicalTrial.Builder()
-                .setTrialID("T002")
-                .setCancerType("Lung Cancer")
-                .setStage("Stage IV")
-                .setMinimumAge(21)
-                .build();
+        ClinicalTrialFactory lungCancerFactory =
+                new LungCancerTrialFactory();
+
+        ClinicalTrial trial1 = breastCancerFactory.createTrial();
+        ClinicalTrial trial2 = lungCancerFactory.createTrial();
 
         System.out.println("Clinical Trials:");
+
         System.out.println(
                 trial1.getTrialID() + " - "
                 + trial1.getCancerType() + " - "
