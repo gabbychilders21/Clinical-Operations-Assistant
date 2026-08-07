@@ -54,3 +54,34 @@ For the final submission, I plan to demonstrate a working Clinical Operations As
 ### Implementation Problems
 
 I experienced some Java version configuration issues and had to configure JUnit 5 for testing. These issues were solved and didn't prevent the completion of the Sprint 3 requirements.
+
+
+## Sprint 4
+
+### Design Patterns
+
+1. Command
+    -  Command
+    -  ViewPatientsCommand
+    -  ViewTrialsCommand
+    -  MatchPatientCommand
+    -  ExitCommand 
+
+2. Factory Method Pattern
+
+    -  ClinicalTrialFactory
+    -  BreastCancerTrialFactory
+    -  LungCancerTrialFactory
+    -  ClinicalTrial
+
+
+### Final Submission Plan
+
+For the final submission, I plan to demonstrate a working Clinical Operations Assistant using the command-line menu. The application will allow a user to view sample patients, view available clinical trials, and match a patient to a clinical trial.
+
+The demonstration will also show how the design patterns work together within the application. The Builder Pattern constructs clinical trial objects, the Strategy Pattern handles patient-to-trial matching, the Command Pattern handles menu actions, and the Factory Method Pattern creates different types of clinical trials.
+
+### Implementation Problems
+
+No major implementation problems prevented the completion of Sprint 4. The existing menu logic was refactored to use Command objects, and clinical trial creation was refactored to use the Factory Method Pattern while continuing to use the Builder Pattern.
+
