@@ -10,6 +10,10 @@ import main.command.MatchPatientCommand;
 import main.command.ViewPatientsCommand;
 import main.command.ViewTrialsCommand;
 import main.factory.BreastCancerTrialFactory;
+import main.observer.ConsoleMatchObserver;
+import main.proxy.PatientDataAccess;
+import main.proxy.PatientDataProxy;
+import main.proxy.RealPatientDataAccess;
 import main.repository.ClinicalTrialRepository;
 import main.repository.PatientRepository;
 import main.service.BasicMatchingStrategy;
@@ -27,19 +31,34 @@ public class Main {
         ClinicalTrialRepository trialRepository =
                 new ClinicalTrialRepository();
 
+        PatientDataAccess realPatientDataAccess =
+                new RealPatientDataAccess(
+                        patientRepository);
+
+        PatientDataAccess patientDataProxy =
+                new PatientDataProxy(
+                        realPatientDataAccess,
+                        true);
+
         MatchingService matchingService =
                 new MatchingService(
                         new BasicMatchingStrategy());
 
-        Map<String, Command> commands = new HashMap<>();
+        matchingService.addObserver(
+                new ConsoleMatchObserver());
+
+        Map<String, Command> commands =
+                new HashMap<>();
 
         commands.put(
                 "1",
-                new ViewPatientsCommand(patientRepository));
+                new ViewPatientsCommand(
+                        patientDataProxy));
 
         commands.put(
                 "2",
-                new ViewTrialsCommand(trialRepository));
+                new ViewTrialsCommand(
+                        trialRepository));
 
         commands.put(
                 "3",
@@ -53,26 +72,34 @@ public class Main {
 
         boolean running = true;
 
+        System.out.println();
         System.out.println(
                 "==================================");
         System.out.println(
                 "   Clinical Operations Assistant");
         System.out.println(
                 "==================================");
+        System.out.println();
 
         while (running) {
 
             displayMenu();
 
-            System.out.print("Select an option: ");
+            System.out.print(
+                    "Select an option: ");
 
-            String choice = scanner.nextLine();
+            String choice =
+                    scanner.nextLine();
 
-            Command command = commands.get(choice);
+            System.out.println();
+
+            Command command =
+                    commands.get(choice);
 
             if (command != null) {
 
-                running = command.execute();
+                running =
+                        command.execute();
 
             } else {
 
@@ -80,7 +107,13 @@ public class Main {
                         "Invalid selection.");
             }
 
-            System.out.println();
+            if (running) {
+
+                System.out.println();
+                System.out.println(
+                        "----------------------------------");
+                System.out.println();
+            }
         }
 
         scanner.close();
@@ -88,9 +121,18 @@ public class Main {
 
     private static void displayMenu() {
 
-        System.out.println("1. View Patients");
-        System.out.println("2. View Clinical Trials");
-        System.out.println("3. Match Patient to Trial");
-        System.out.println("4. Exit");
+        System.out.println(
+                "1. View Patients");
+
+        System.out.println(
+                "2. View Clinical Trials");
+
+        System.out.println(
+                "3. Match Patient to Trial");
+
+        System.out.println(
+                "4. Exit");
+
+        System.out.println();
     }
 }
