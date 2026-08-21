@@ -1,18 +1,22 @@
 package main.command;
 
-import main.repository.PatientRepository;
+import main.proxy.PatientDataAccess;
 
 public class ViewPatientsCommand implements Command {
 
-    private PatientRepository patientRepository;
+    private PatientDataAccess patientDataAccess;
 
-    public ViewPatientsCommand(PatientRepository patientRepository) {
-        this.patientRepository = patientRepository;
+    public ViewPatientsCommand(
+            PatientDataAccess patientDataAccess) {
+
+        this.patientDataAccess = patientDataAccess;
     }
 
     @Override
     public boolean execute() {
-        patientRepository.loadPatients();
+
+        patientDataAccess.viewPatients();
+
         return true;
     }
 }
